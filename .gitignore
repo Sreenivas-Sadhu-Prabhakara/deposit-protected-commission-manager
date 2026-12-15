@@ -1,0 +1,20 @@
+# the built binary
+/deposit-protected-commission-manager
+/deposit-protected-commission-manager.exe
+
+# the commission book — these are somebody's customers, their deposits and
+# their payment references. Never commit them.
+*-data.json
+*-data.json.tmp-*
+commissions.csv
+deposit-ledger.csv
+
+# scratch space used while building and testing
+.tmp/
+
+# editor and OS litter
+.DS_Store
+*.swp
+*~
+.idea/
+.vscode/

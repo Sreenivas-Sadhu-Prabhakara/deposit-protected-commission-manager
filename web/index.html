@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'; connect-src 'self'">
+<meta name="robots" content="noindex, nofollow">
+<title>Deposit-Protected Commission Manager · Open MSME</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Commission Manager <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <span class="tag" id="data-file" title="Where your commission book is stored"></span>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Craft &amp; artisan · India and the Philippines</p>
+    <h1>Deposit-protected commission manager for bespoke craft work</h1>
+    <p class="lede">A structured scope, a deposit held on trust, stages the buyer signs off against a photograph, and an append-only ledger both sides can read. It records and computes. <strong>It moves no money.</strong></p>
+    <div class="who">
+      <span class="pill">Weavers, carvers, painters, jewellers, tailors, potters</span>
+      <span class="pill reg">Contract Act 1872 s. 74 · Civil Code arts. 1229, 1482 · CGST s. 31(3)</span>
+      <span class="pill">Runs on your machine · no payment gateway</span>
+    </div>
+  </section>
+
+  <div class="siteline">
+    <div class="field">
+      <label for="pick">Commission <span class="hint">every figure below is for this one</span></label>
+      <select id="pick"></select>
+    </div>
+    <div class="field">
+      <label for="asof">As of <span class="hint">today, or a date you are asking about</span></label>
+      <div class="inp"><input type="date" id="asof"></div>
+    </div>
+  </div>
+
+  <nav class="tabs seg" aria-label="Sections">
+    <button type="button" data-tab="book" aria-pressed="true">The book</button>
+    <button type="button" data-tab="agreement" aria-pressed="false">Scope &amp; price</button>
+    <button type="button" data-tab="milestones" aria-pressed="false">Milestones &amp; approvals</button>
+    <button type="button" data-tab="ledger" aria-pressed="false">Deposit ledger</button>
+    <button type="button" data-tab="balances" aria-pressed="false">Three balances</button>
+    <button type="button" data-tab="settle" aria-pressed="false">Settle up</button>
+    <button type="button" data-tab="rules" aria-pressed="false">The named rules</button>
+    <button type="button" data-tab="settings" aria-pressed="false">You &amp; your data</button>
+  </nav>
+
+  <p class="flash" id="flash" role="status" aria-live="polite" hidden></p>
+
+  <!-- ───────── the book ───────── -->
+  <section class="card panel" id="panel-book">
+    <h2>How much of the money in your account is not yours yet?</h2>
+    <div class="counts" id="book-counts"></div>
+    <div class="tablewrap">
+      <table class="breakdown board" id="board-table">
+        <thead>
+          <tr>
+            <th>Commission</th><th>Buyer</th><th>Stage</th>
+            <th class="num">Price</th><th class="num">Deposit held</th>
+            <th class="num">Earned</th><th class="num">Payable</th>
+            <th>What to do next</th><th></th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="empty" id="board-empty" hidden>No commissions yet. Open one below.</p>
+    <p class="note">The deposit held on trust is the figure to look at before you spend anything. It is money a buyer has handed over for work that has not yet been approved, and until it is approved it is still theirs. Every balance on this page is worked out by replaying the ledger from the first entry; not one running total is stored anywhere.</p>
+
+    <h3 class="sub">Open a commission</h3>
+    <form id="open-form" autocomplete="off">
+      <div class="row2">
+        <div class="field">
+          <label for="o-buyer">Buyer's name</label>
+          <div class="inp"><input type="text" id="o-buyer" required placeholder="Lakshmi Iyer"></div>
+        </div>
+        <div class="field">
+          <label for="o-contact">How to reach them <span class="hint">optional</span></label>
+          <div class="inp"><input type="text" id="o-contact" placeholder="+91 98xxxxxx12"></div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="o-title">What is being made</label>
+        <div class="inp"><input type="text" id="o-title" required placeholder="Hand-woven Kanjivaram, nine yards"></div>
+      </div>
+      <div class="btnrow">
+        <button class="btn primary" type="submit">Open it</button>
+      </div>
+      <p class="note">It opens as a draft on your own default terms, which you set under <strong>You &amp; your data</strong>. Nothing is agreed until you mark it agreed.</p>
+    </form>
+  </section>
+
+  <!-- ───────── scope and price ───────── -->
+  <section class="card panel" id="panel-agreement" hidden>
+    <h2>What is being made, and what it costs</h2>
+    <div id="stage-banner"></div>
+
+    <form id="scope-form" autocomplete="off">
+      <h3 class="sub">The scope</h3>
+      <p class="hint">A commission falls apart because the two sides were picturing different objects. These are the fields craft commissions actually argue about.</p>
+      <div class="field">
+        <label for="s-title">Title</label>
+        <div class="inp"><input type="text" id="s-title" required></div>
+      </div>
+      <div class="field">
+        <label for="s-desc">In your own words <span class="hint">optional</span></label>
+        <div class="inp"><input type="text" id="s-desc"></div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="s-dim">Dimensions</label>
+          <div class="inp"><input type="text" id="s-dim" placeholder="9 yards x 48 inches"></div>
+        </div>
+        <div class="field">
+          <label for="s-material">Material</label>
+          <div class="inp"><input type="text" id="s-material" placeholder="Mulberry silk, 2-ply"></div>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="s-colour">Colour</label>
+          <div class="inp"><input type="text" id="s-colour" placeholder="Arakku and mustard"></div>
+        </div>
+        <div class="field">
+          <label for="s-finish">Finish</label>
+          <div class="inp"><input type="text" id="s-finish"></div>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="s-matby">Material supplied by <span class="hint">a buyer who sends their own silk is a different commission</span></label>
+          <div class="inp"><input type="text" id="s-matby" placeholder="the maker"></div>
+        </div>
+        <div class="field">
+          <label for="s-delby">Delivery, and who carries the risk in transit</label>
+          <div class="inp"><input type="text" id="s-delby" placeholder="insured courier, at the buyer's cost"></div>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="s-includes">What the price includes <span class="hint">one per line</span></label>
+          <textarea id="s-includes" rows="3"></textarea>
+        </div>
+        <div class="field">
+          <label for="s-excludes">What it does NOT include <span class="hint">one per line; this is the useful one</span></label>
+          <textarea id="s-excludes" rows="3"></textarea>
+        </div>
+      </div>
+      <div class="row3">
+        <div class="field">
+          <label for="s-rev">Changes included <span class="hint">before one costs money</span></label>
+          <div class="inp"><input type="number" id="s-rev" min="0" max="99" step="1"></div>
+        </div>
+        <div class="field">
+          <label for="s-revfee">Each further change</label>
+          <div class="inp"><input type="text" id="s-revfee" inputmode="decimal" placeholder="1500"></div>
+        </div>
+        <div class="field">
+          <label for="s-supply">Goods or services? <span class="hint">it changes how a deposit is taxed</span></label>
+          <select id="s-supply">
+            <option value="">Not yet decided</option>
+            <option value="goods">A supply of goods</option>
+            <option value="services">A supply of services</option>
+          </select>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="s-wmin">Delivery, from <span class="hint">weeks after the deposit arrives</span></label>
+          <div class="inp has-suf"><input type="number" id="s-wmin" min="0" max="520" step="1"><span class="suf">weeks</span></div>
+        </div>
+        <div class="field">
+          <label for="s-wmax">to</label>
+          <div class="inp has-suf"><input type="number" id="s-wmax" min="0" max="520" step="1"><span class="suf">weeks</span></div>
+        </div>
+      </div>
+      <p class="note" id="delivery-note"></p>
+      <div class="field">
+        <label for="s-notes">Anything else on the agreement sheet <span class="hint">optional</span></label>
+        <div class="inp"><input type="text" id="s-notes"></div>
+      </div>
+      <div class="btnrow">
+        <button class="btn primary" type="submit">Save the scope</button>
+      </div>
+    </form>
+
+    <h3 class="sub">The price</h3>
+    <p class="hint">Quantities are whole numbers and prices are exact to the paisa or centavo. Nothing here is a decimal fraction of anything.</p>
+    <div class="tablewrap">
+      <table class="breakdown" id="quote-table">
+        <thead><tr><th>Kind</th><th>What</th><th class="num">Qty</th><th class="num">Each</th><th class="num">Line</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <form id="line-form" autocomplete="off">
+      <div class="row4">
+        <div class="field">
+          <label for="l-kind">Kind</label>
+          <select id="l-kind"></select>
+        </div>
+        <div class="field">
+          <label for="l-what">What it is for</label>
+          <div class="inp"><input type="text" id="l-what" required placeholder="Weaving, 40 days"></div>
+        </div>
+        <div class="field">
+          <label for="l-qty">Quantity</label>
+          <div class="inp"><input type="number" id="l-qty" min="1" step="1" value="1"></div>
+        </div>
+        <div class="field">
+          <label for="l-price">Price each</label>
+          <div class="inp"><input type="text" id="l-price" inputmode="decimal" required placeholder="48000"></div>
+        </div>
+      </div>
+      <div class="btnrow">
+        <button class="btn ghost" type="submit">Add this line</button>
+      </div>
+    </form>
+    <div class="row2">
+      <div class="field">
+        <label for="q-discount">Discount <span class="hint">optional</span></label>
+        <div class="inp"><input type="text" id="q-discount" inputmode="decimal"></div>
+      </div>
+      <div class="field">
+        <label for="q-discount-why">Why <span class="hint">a discount with no reason is the line they come back to</span></label>
+        <div class="inp"><input type="text" id="q-discount-why"></div>
+      </div>
+    </div>
+    <div class="btnrow">
+      <button class="btn ghost" type="button" id="discount-save">Save the discount</button>
+    </div>
+    <div id="quote-totals"></div>
+    <p class="note" id="tax-note"></p>
+
+    <h3 class="sub">The deposit, and what happens if it is called off</h3>
+    <p class="hint">This is the term that causes the arguments, so choose it deliberately. The tool prints it on the agreement sheet in words the buyer can read.</p>
+    <form id="deposit-form" autocomplete="off">
+      <div class="row3">
+        <div class="field">
+          <label for="d-mode">How the deposit is worked out</label>
+          <select id="d-mode">
+            <option value="percent">A percentage of the price</option>
+            <option value="fixed">A fixed amount</option>
+            <option value="none">No deposit</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="d-rate">Percentage</label>
+          <div class="inp has-suf"><input type="text" id="d-rate" inputmode="decimal"><span class="suf">%</span></div>
+        </div>
+        <div class="field">
+          <label for="d-fixed">Fixed amount</label>
+          <div class="inp"><input type="text" id="d-fixed" inputmode="decimal"></div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="d-before">Payable before <span class="hint">a sentence, not a date</span></label>
+        <div class="inp"><input type="text" id="d-before" placeholder="before any silk is cut"></div>
+      </div>
+      <div class="field">
+        <label for="d-policy">If the commission is called off</label>
+        <select id="d-policy"></select>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="d-feebps">Cancellation fee, as a percentage of the price</label>
+          <div class="inp has-suf"><input type="text" id="d-feebps" inputmode="decimal"><span class="suf">%</span></div>
+        </div>
+        <div class="field">
+          <label for="d-feefixed">or as a fixed amount <span class="hint">a fixed one wins</span></label>
+          <div class="inp"><input type="text" id="d-feefixed" inputmode="decimal"></div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="d-note">A note for the agreement sheet <span class="hint">optional</span></label>
+        <div class="inp"><input type="text" id="d-note"></div>
+      </div>
+      <div class="btnrow">
+        <button class="btn primary" type="submit">Save the deposit terms</button>
+      </div>
+    </form>
+    <div id="deposit-summary"></div>
+
+    <h3 class="sub">Dates and the agreement sheet</h3>
+    <div class="row4">
+      <div class="field">
+        <label for="c-agreed">Agreed on</label>
+        <div class="inp"><input type="date" id="c-agreed"></div>
+      </div>
+      <div class="field">
+        <label for="c-started">Work started</label>
+        <div class="inp"><input type="date" id="c-started"></div>
+      </div>
+      <div class="field">
+        <label for="c-delivered">Delivered</label>
+        <div class="inp"><input type="date" id="c-delivered"></div>
+      </div>
+      <div class="field">
+        <label for="c-closed">Closed</label>
+        <div class="inp"><input type="date" id="c-closed"></div>
+      </div>
+    </div>
+    <div class="btnrow">
+      <button class="btn primary" type="button" id="dates-save">Save these dates</button>
+      <a class="btn ghost" id="agreement-link" href="api/agreement.txt">Download the agreement sheet</a>
+    </div>
+    <p class="note">The agreement sheet is plain text: paste it into a message, print it, or put it at the top of an email. It sets out the scope, the price, the deposit terms, what each approval earns and the named rules behind the terms — and it says that this tool moves no money.</p>
+  </section>
+
+  <!-- ───────── milestones ───────── -->
+  <section class="card panel" id="panel-milestones" hidden>
+    <h2>What the buyer approves, and what each approval earns</h2>
+    <p class="hint">A milestone is a stage the buyer signs off against a photograph. Approving one earns its share of the price on the ledger, in the same operation — an approval that earns nothing understates what the buyer owes, and a share earned without an approval is the maker helping themselves. <strong>No photograph is ever uploaded.</strong> The tool records only where you keep it.</p>
+    <div id="milestone-list"></div>
+    <div id="allocation"></div>
+
+    <h3 class="sub">Add a milestone</h3>
+    <form id="milestone-form" autocomplete="off">
+      <div class="row2">
+        <div class="field">
+          <label for="m-name">Name <span class="hint">as the buyer will recognise it</span></label>
+          <div class="inp"><input type="text" id="m-name" required placeholder="Loom warped"></div>
+        </div>
+        <div class="field">
+          <label for="m-share">Share of the price <span class="hint">0 for a checkpoint that earns nothing</span></label>
+          <div class="inp"><input type="text" id="m-share" inputmode="decimal" placeholder="4800"></div>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="m-what">What the buyer is approving</label>
+          <div class="inp"><input type="text" id="m-what" placeholder="Photograph of the warp on the loom"></div>
+        </div>
+        <div class="field">
+          <label for="m-due">Due on <span class="hint">optional</span></label>
+          <div class="inp"><input type="date" id="m-due"></div>
+        </div>
+      </div>
+      <div class="btnrow">
+        <button class="btn primary" type="submit">Add it</button>
+        <button class="btn ghost" type="button" id="split-even">Split the price evenly over the milestones</button>
+      </div>
+      <p class="note">Splitting is done by the same code the tests cover: the shares add up to the price exactly, to the last paisa, rather than leaving a rounding crumb behind. It only touches milestones the buyer has not approved.</p>
+    </form>
+  </section>
+
+  <!-- ───────── ledger ───────── -->
+  <section class="card panel" id="panel-ledger" hidden>
+    <h2>The deposit ledger</h2>
+    <p class="hint">Append-only. Nothing here is ever edited and nothing is ever deleted — a mistake is corrected by adding an entry that reverses the wrong one, and both stay on the record with the reason between them. A buyer shown last month's statement can hold it against this one.</p>
+    <div class="tablewrap">
+      <table class="breakdown board" id="statement-table">
+        <thead>
+          <tr>
+            <th>#</th><th>Date</th><th>What happened</th><th class="num">Amount</th>
+            <th>How &amp; reference</th>
+            <th class="num">Deposit held</th><th class="num">Earned</th><th class="num">Payable</th><th></th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="empty" id="statement-empty" hidden>No entries yet. Record the deposit when it arrives.</p>
+    <div class="btnrow">
+      <a class="btn ghost" id="ledger-link" href="api/ledger.csv">Download this statement</a>
+      <button class="btn ghost" type="button" id="statement-print">Print it for the buyer</button>
+    </div>
+
+    <h3 class="sub">Record something</h3>
+    <form id="entry-form" autocomplete="off">
+      <div class="row2">
+        <div class="field">
+          <label for="e-kind">What happened</label>
+          <select id="e-kind"></select>
+        </div>
+        <div class="field">
+          <label for="e-amount">Amount</label>
+          <div class="inp"><input type="text" id="e-amount" inputmode="decimal" placeholder="19395"></div>
+        </div>
+      </div>
+      <div class="row3">
+        <div class="field">
+          <label for="e-on">On <span class="hint">the day it happened</span></label>
+          <div class="inp"><input type="date" id="e-on"></div>
+        </div>
+        <div class="field">
+          <label for="e-method">How the money moved</label>
+          <select id="e-method"></select>
+        </div>
+        <div class="field">
+          <label for="e-reference">Reference <span class="hint">the UPI UTR, the GCash reference</span></label>
+          <div class="inp"><input type="text" id="e-reference" placeholder="412233445566"></div>
+        </div>
+      </div>
+      <div class="field" id="e-reverses-field" hidden>
+        <label for="e-reverses">Which entry is being corrected</label>
+        <select id="e-reverses"></select>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="e-note">Note <span class="hint">required on a correction</span></label>
+          <div class="inp"><input type="text" id="e-note"></div>
+        </div>
+        <div class="field">
+          <label for="e-by">Recorded by <span class="hint">optional</span></label>
+          <div class="inp"><input type="text" id="e-by"></div>
+        </div>
+      </div>
+      <div class="btnrow">
+        <button class="btn primary" type="submit">Record it</button>
+      </div>
+      <p class="note" id="entry-help"></p>
+    </form>
+  </section>
+
+  <!-- ───────── balances ───────── -->
+  <section class="card panel" id="panel-balances" hidden>
+    <h2>Three balances, each reconciled on its own</h2>
+    <p class="hint">They answer three different questions and a tool that merges them cannot be checked. Every component below is derived by replaying the ledger, so you can tick each line off against a bank statement or the agreement.</p>
+    <div id="recon-body"></div>
+    <p class="note">The last block is the one that proves the other three: the cash actually received, less what is still held on trust and what is the maker's own, must come to nothing. It holds by construction, which is exactly why it is worth asserting — if it ever does not, something is wrong with the tool or with a hand-edited data file, and the tool says so rather than showing you a tidy figure.</p>
+    <div id="warnings"></div>
+  </section>
+
+  <!-- ───────── settle ───────── -->
+  <section class="card panel" id="panel-settle" hidden>
+    <h2>Settling up</h2>
+    <p class="hint">Work the buyer has already approved is earned and is owed for, whatever happens next. The deposit is set against that first. What is left is dealt with by the cancellation terms, and <strong>the agreed fee is a floor on the maker's total compensation, never an addition to it</strong> — a maker who has already earned more than the fee does not also get the fee. Nothing below is written anywhere until you apply it.</p>
+    <div class="row2">
+      <div class="field">
+        <label for="t-mode">Which ending</label>
+        <select id="t-mode">
+          <option value="final-release">The piece is finished and being handed over</option>
+          <option value="cancellation">The commission is being called off</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="t-asof">As of</label>
+        <div class="inp"><input type="date" id="t-asof"></div>
+      </div>
+    </div>
+    <div class="btnrow">
+      <button class="btn ghost" type="button" id="settle-run">Work it out</button>
+    </div>
+    <div id="settle-body"></div>
+    <div id="settle-apply" hidden>
+      <div class="row2">
+        <div class="field">
+          <label for="t-by">Called off by <span class="hint">cancellations only</span></label>
+          <div class="inp"><input type="text" id="t-by"></div>
+        </div>
+        <div class="field">
+          <label for="t-why">Why <span class="hint">cancellations only; it goes on the record</span></label>
+          <div class="inp"><input type="text" id="t-why"></div>
+        </div>
+      </div>
+      <div class="btnrow">
+        <button class="btn primary" type="button" id="settle-apply-btn">Apply this to the ledger</button>
+      </div>
+      <p class="note">Applying appends every entry above in one go: if any one of them would be refused, none of them is written. Agree the figures with the buyer first — a settlement is a proposal until both sides have seen it.</p>
+    </div>
+  </section>
+
+  <!-- ───────── rules ───────── -->
+  <section class="card panel" id="panel-rules" hidden>
+    <h2>The named rules, and the figures this tool refuses to guess</h2>
+    <p class="hint">Every instrument below is named in full with its real number. Where a rate, a threshold or a form number could not be stated with confidence it is not here: it is a field you fill in. <strong>This tool ships no tax rate, no registration threshold and no fee of any kind.</strong></p>
+    <div id="rules-body"></div>
+    <div class="note">
+      <p>This is a record-keeping aid. <strong>It is not legal advice, it is not a contract drafted by anybody qualified to draft one, and it moves no money.</strong> No payment is taken, sent, held or verified here, and the tool cannot confirm that a deposit arrived — it is on the ledger because somebody typed it in.</p>
+      <p>Have your terms checked before you rely on them for anything large, and confirm every tax and invoicing question with your own accountant, your revenue district office or the current rules.</p>
+    </div>
+  </section>
+
+  <!-- ───────── settings ───────── -->
+  <section class="card panel" id="panel-settings" hidden>
+    <h2>You, your terms and your data</h2>
+
+    <h3 class="sub">You</h3>
+    <div class="row2">
+      <div class="field">
+        <label for="k-name">Your name, or your workshop's</label>
+        <div class="inp"><input type="text" id="k-name" placeholder="Ramesh Handlooms"></div>
+      </div>
+      <div class="field">
+        <label for="k-contact">How buyers reach you</label>
+        <div class="inp"><input type="text" id="k-contact"></div>
+      </div>
+    </div>
+    <div class="row2">
+      <div class="field">
+        <label for="k-place">Where you are</label>
+        <div class="inp"><input type="text" id="k-place" placeholder="Kanchipuram"></div>
+      </div>
+      <div class="field">
+        <label for="k-currency">Currency <span class="hint">three letters; the tool converts nothing</span></label>
+        <div class="inp"><input type="text" id="k-currency" maxlength="3" placeholder="INR"></div>
+      </div>
+    </div>
+
+    <h3 class="sub">Tax, if you are registered for one</h3>
+    <p class="hint">This tool ships no rate and no threshold. Whether you are registered at all, and at what rate your work is taxed, depends on your turnover and on a schedule that changes — <strong>check current rules</strong> with your accountant or your revenue office and type in what applies to you.</p>
+    <div class="toggles">
+      <label for="k-registered"><input type="checkbox" id="k-registered"> I am registered for an indirect tax</label>
+    </div>
+    <div class="row3">
+      <div class="field">
+        <label for="k-taxlabel">What it is called</label>
+        <div class="inp"><input type="text" id="k-taxlabel" placeholder="GST"></div>
+      </div>
+      <div class="field">
+        <label for="k-taxrate">Rate</label>
+        <div class="inp has-suf"><input type="text" id="k-taxrate" inputmode="decimal"><span class="suf">%</span></div>
+      </div>
+      <div class="field">
+        <label for="k-taxnumber">Registration number</label>
+        <div class="inp"><input type="text" id="k-taxnumber" placeholder="33ABCDE1234F1Z5"></div>
+      </div>
+    </div>
+
+    <h3 class="sub">What a new commission starts from</h3>
+    <div class="row3">
+      <div class="field">
+        <label for="k-deprate">Deposit</label>
+        <div class="inp has-suf"><input type="text" id="k-deprate" inputmode="decimal"><span class="suf">%</span></div>
+      </div>
+      <div class="field">
+        <label for="k-feerate">Cancellation fee</label>
+        <div class="inp has-suf"><input type="text" id="k-feerate" inputmode="decimal"><span class="suf">%</span></div>
+      </div>
+      <div class="field">
+        <label for="k-revisions">Changes included</label>
+        <div class="inp"><input type="number" id="k-revisions" min="0" max="99" step="1"></div>
+      </div>
+    </div>
+    <div class="row2">
+      <div class="field">
+        <label for="k-wmin">Delivery window, from</label>
+        <div class="inp has-suf"><input type="number" id="k-wmin" min="0" max="520" step="1"><span class="suf">weeks</span></div>
+      </div>
+      <div class="field">
+        <label for="k-wmax">to</label>
+        <div class="inp has-suf"><input type="number" id="k-wmax" min="0" max="520" step="1"><span class="suf">weeks</span></div>
+      </div>
+    </div>
+    <div class="btnrow">
+      <button class="btn primary" type="button" id="settings-save">Save these settings</button>
+    </div>
+    <p class="note">A third up front and a tenth as the cancellation fee are this tool's own suggestion, not anybody's rule and not a recommendation for your work. They are starting figures so an empty form is not useless.</p>
+
+    <h3 class="sub">Export</h3>
+    <p class="hint">Two sheets come out: one row per commission for the whole book, and the full statement for one of them. <strong>There is no import.</strong> A ledger that could be replaced from a spreadsheet would not be append-only — the protection would last exactly as long as it took somebody to open the file and change a figure.</p>
+    <div class="btnrow">
+      <a class="btn ghost" href="api/book.csv" download="commissions.csv">Download the whole book</a>
+      <a class="btn ghost" id="ledger-link-2" href="api/ledger.csv">Download this commission's statement</a>
+    </div>
+
+    <h3 class="sub">Where your data lives</h3>
+    <p class="hint">One JSON file, written with owner-only permissions and written atomically, so an interrupted write cannot corrupt what you had. Back it up by copying that one file. It holds your buyers' names and contact details — treat it as you would a customer list, because that is what it is.</p>
+    <pre id="data-file-full"></pre>
+    <div id="file-problems"></div>
+
+    <h3 class="sub">Danger</h3>
+    <p class="hint">A commission that has nothing on its ledger can be deleted. One that holds a deposit record cannot be, ever: the record of somebody's money is not the person holding it who gets to erase it. Close it instead.</p>
+    <div class="btnrow">
+      <button class="btn ghost danger" type="button" id="delete-commission">Delete this commission</button>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span>No network access. No payment gateway. No money moves. Your book stays on this machine.</span>
+  </div>
+</footer>
+
+<!-- ui.js is the shared theme toggle, byte-for-byte the same file the explainer
+     site uses; app.js is this tool's own interface. -->
+<script src="assets/ui.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

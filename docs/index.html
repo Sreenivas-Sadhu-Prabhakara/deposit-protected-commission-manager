@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>Deposit-Protected Commission Manager · Open MSME</title>
+<meta name="description" content="A free, single-binary tool for artisans who take bespoke commissions: a structured scope, a deposit held on trust, milestone photo approvals by the buyer, and an append-only deposit ledger where every balance is derived by replaying the entries. It records and computes; it moves no money.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Commission Manager <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Craft &amp; artisan · India and the Philippines</p>
+    <h1>Deposit-protected commission manager for bespoke craft work</h1>
+    <p class="lede">A commissioned saree, a carved door, a painted portrait. A structured scope so both sides are picturing the same object, a deposit held on trust, stages the buyer signs off against a photograph, and an append-only ledger where every balance is derived by replaying the entries. It records and computes. <strong>It moves no money.</strong></p>
+    <div class="who">
+      <span class="pill">Weavers, carvers, painters, jewellers, tailors, potters</span>
+      <span class="pill reg">Contract Act 1872 s. 74 · Civil Code arts. 1229, 1482, 1713 · CGST s. 31(3)</span>
+      <span class="pill">One binary, runs on your own machine</span>
+    </div>
+  </section>
+
+  <div class="prose">
+
+    <h2>The problem</h2>
+    <p>Bespoke commissions do not fall apart over money. They fall apart because the two sides were picturing different objects, and the money was the first place the difference showed. The buyer wanted a wider border. The maker assumed the buyer was supplying the silk. Nobody said how many changes the price covered, so the fourth round of revisions arrived unpaid. And then somebody asks for the deposit back.</p>
+    <p>The deposit is the part that turns a disagreement into a dispute, because by then the maker is holding money they cannot fully account for. Not because they are dishonest — because nobody wrote down what the deposit was <em>for</em>, which part of it had been earned, and what would happen to the rest.</p>
+
+    <h2>What it does</h2>
+
+    <p><strong>It writes the scope down.</strong> Not a paragraph: fields. Dimensions, material, colour, finish, who supplies the material, who carries the risk in transit, what the price includes, what it explicitly does <em>not</em> include, how many changes the price covers and what a further one costs. The tool prints it as a plain-text agreement sheet you can paste into a message or print on one page.</p>
+
+    <p><strong>It holds the deposit on trust, on paper.</strong> A deposit is somebody else's money being looked after while a piece is made. On this tool's books it stays the buyer's until approved work earns it, and the single figure on the front page is <em>how much of the money in your account is not yours yet</em>.</p>
+
+    <p><strong>It turns approvals into money.</strong> A milestone is a stage the buyer signs off against a photograph. Approving one earns its share of the price on the ledger in the same operation — an approval that earns nothing understates what the buyer owes, and a share earned without an approval is the maker helping themselves. Undoing an approval does not delete anything; it appends a correction with the reason on it.</p>
+
+    <p><strong>It settles up fairly, and shows its working.</strong> When a commission ends — delivered or called off — the tool sets out what each side gets, step by step, with the entries it would add to the ledger. Nothing is written until you apply it.</p>
+
+    <h2>The part that matters: an append-only ledger</h2>
+    <p>The deposit ledger is <strong>append-only</strong>. Nothing in it is ever edited and nothing is ever deleted. A mistake is corrected the way a bookkeeper corrects one — by adding an entry that reverses the wrong one and leaving both on the record, with the reason between them. The wrong entry stays visible, marked as reversed, pointing at the entry that reversed it. A buyer shown last month's statement can hold it against this month's and see every difference accounted for.</p>
+    <p>And <strong>every balance is derived by replaying the entries from the first one</strong>. Not one running total is stored anywhere. A stored total is a second source of truth, and the day it disagrees with the entries there is no way to tell which one is lying. Replaying a few hundred entries costs microseconds and removes the question.</p>
+    <p>The same replay is how an entry is <em>validated</em>. A candidate entry is appended to a copy, the copy is replayed, and the entry is refused if any balance came out impossible — a deposit applied twice, a refund larger than the deposit, a reversal that would leave the maker having spent money they never had. The arithmetic that decides what an entry means and the arithmetic that decides whether it is allowed are therefore the same arithmetic, and cannot drift apart.</p>
+    <pre>deposit refunded ₹30,000.00 →
+  that entry would take the deposit held on trust to -₹9,635.25,
+  which cannot happen: it is ₹9,635.25 more than there is</pre>
+
+    <h2>Three balances, kept apart</h2>
+    <p>Most tools that touch a deposit collapse it into one number, and then nobody can check anything. This one keeps three, because they answer three different questions, and each can be reconciled on its own against a bank statement or the agreement:</p>
+    <div class="featgrid">
+      <div class="feat">
+        <h3>Deposit held on trust</h3>
+        <p>How much of the buyer's money is still being held and not yet earned. Deposits received, less what has been applied to approved work, refunded, or forfeited as agreed compensation.</p>
+      </div>
+      <div class="feat">
+        <h3>Commission earned</h3>
+        <p>How much of the work has been approved and is therefore earned. Approved milestones, plus agreed changes of scope, plus any agreed fee, plus a forfeited deposit kept as compensation.</p>
+      </div>
+      <div class="feat">
+        <h3>Still payable</h3>
+        <p>After the deposit and the payments, what is owed and by whom. A negative figure is a credit back to the buyer, reported as its own number rather than as a minus sign — "you owe −₹2,000" is not a sentence anybody reads correctly.</p>
+      </div>
+    </div>
+    <p>A fourth block ties the three to the cash and proves them: <strong>cash received, less cash refunded, less the deposit still held on trust, less the maker's own share, must come to nothing.</strong> That holds by construction, which is exactly why it is worth asserting — it is a cheap, total check that the tool's own arithmetic still agrees with itself, and if it ever does not, the tool says so rather than showing you a tidy figure.</p>
+
+    <h2>Money in integers, never in floats</h2>
+    <p>Every amount is an integer number of <strong>paise or centavos</strong>. There is not a floating-point number anywhere in this tool's arithmetic and there is never going to be one. A binary float cannot hold ₹1,250.10 exactly, so a tool that adds a few and subtracts a few others ends up a paisa out — and a paisa out on a deposit statement is the end of the conversation. The buyer stops trusting the whole sheet and asks for the lot back.</p>
+    <p>Percentages are held the same way, in hundredths of a per cent, so a thirty per cent deposit is the integer 3000 and not the float 0.3, which is not 0.3. Rounding happens once, half away from zero, at the last step and nowhere else — so the deposit shown on the quote is the deposit recorded on the ledger, to the last paisa.</p>
+    <p>And splitting a price across milestones is done so the shares add back up exactly. ₹10,000 in three is not ₹3,333.33 three times, which is ₹9,999.99; the remainder is spread one minor unit at a time and the shares total the price.</p>
+
+    <h2>A worked example</h2>
+    <p>A Kanchipuram weaver takes a commission for a nine-yard Kanjivaram. The quote is ₹48,000 for forty days of weaving and nine metres of mulberry silk at ₹1,850, which is ₹64,650; the weaver is registered for GST at five per cent, so the agreed price is <strong>₹67,882.50</strong>. The terms are a thirty per cent deposit and a cancellation fee capped at a tenth of the price.</p>
+    <pre>Deposit asked for      30% of ₹67,882.50   = ₹20,364.75
+Cancellation fee       10% of ₹67,882.50   = ₹6,788.25
+Three milestones, split evenly             = ₹22,627.50 each
+
+  e1  2026-12-15  Deposit received        ₹20,364.75  upi 412233445566
+  e2  2026-12-15  Milestone m1 approved   ₹22,627.50  "Design approved"
+  e3  2026-12-15  Deposit applied         ₹20,364.75
+
+      deposit held on trust   ₹0.00
+      earned to date          ₹22,627.50
+      payable by the buyer    ₹2,262.75</pre>
+    <p>Now the buyer calls it off. A tool that simply "kept the ten per cent cancellation fee" would hand the weaver ₹22,627.50 of approved work <em>and</em> ₹6,788.25 of fee. This one does not:</p>
+    <pre>Compensation the terms entitle the maker to, in TOTAL
+  the greater of ₹22,627.50 of approved work and the ₹6,788.25 fee
+                                                 = ₹22,627.50
+
+  Already settled                                  ₹20,364.75
+  Deposit in hand to draw on                       ₹0.00
+  The buyer still pays                             ₹2,262.75
+  The buyer gets back                              ₹0.00</pre>
+    <p>And if the buyer had called it off on day one, before any milestone was approved, the arithmetic goes the other way: the fee of ₹6,788.25 is forfeited from the deposit and <strong>₹13,576.50 goes straight back</strong>.</p>
+
+    <h2>Why the fee is a floor and never an addition</h2>
+    <p>Because in both of this tool's markets, compensation is recoverable only so far as it is <em>reasonable</em>.</p>
+    <ul>
+      <li><strong>Section 74 of the Indian Contract Act, 1872.</strong> Where a contract names a sum to be paid on breach, the injured party is entitled to reasonable compensation not exceeding that sum, whether or not actual damage or loss is proved.</li>
+      <li><strong>Article 1229 of the Civil Code of the Philippines (Republic Act No. 386).</strong> A penalty shall be equitably reduced where the principal obligation has been partly or irregularly complied with, and may be reduced by the courts even where there has been no performance if it is iniquitous or unconscionable.</li>
+    </ul>
+    <p>Charging the full value of the approved work <em>and</em> a flat fee on top is the arrangement most likely to be cut down. So the tool does not produce it: the agreed fee sets the <em>most</em> the maker keeps in total, not an extra on top of what the work earned. A deposit marked non-refundable in full is still recorded if you insist on it — the tool records what you agreed — but it says, every time it appears, that this is the term most often challenged.</p>
+
+    <h2>The named rules</h2>
+    <table class="breakdown">
+      <thead><tr><th>What</th><th>Instrument</th></tr></thead>
+      <tbody>
+        <tr><td>A registered person who receives an advance must issue a receipt voucher; a refund voucher is issued when an advance is returned and no supply followed</td><td>Central Goods and Services Tax Act, 2017, s. 31(3)(d) and (e)</td></tr>
+        <tr><td>Whether tax falls due when an advance is received turns on goods versus services; for goods, tax on an advance moved to the time the invoice is issued</td><td>CGST Act, 2017, ss. 12–13; Notification No. 66/2017 – Central Tax</td></tr>
+        <tr><td>Reasonable compensation not exceeding the sum named in the contract, whether or not loss is proved</td><td>Indian Contract Act, 1872, s. 74</td></tr>
+        <tr><td>Unfair contract terms that put a consumer at a significant disadvantage</td><td>Consumer Protection Act, 2019</td></tr>
+        <tr><td>Earnest money is part of the price and proof that the contract is perfected</td><td>Civil Code of the Philippines (RA 386), art. 1482</td></tr>
+        <tr><td>A penalty is equitably reduced on partial performance, or where it is iniquitous</td><td>Civil Code of the Philippines (RA 386), art. 1229</td></tr>
+        <tr><td>A contract for a piece of work, and whether the contractor also furnishes the material</td><td>Civil Code of the Philippines (RA 386), art. 1713</td></tr>
+        <tr><td>The invoice is the primary document for a sale of goods and of services alike</td><td>Ease of Paying Taxes Act (Republic Act No. 11976)</td></tr>
+        <tr><td>Deceptive, unfair and unconscionable sales acts and practices are prohibited</td><td>Consumer Act of the Philippines (Republic Act No. 7394)</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Install &amp; run</h2>
+    <p>One binary, nothing outside the Go standard library. With Go 1.25 or later:</p>
+    <pre># build it once, then run the binary anywhere
+go build -o deposit-protected-commission-manager .
+./deposit-protected-commission-manager
+
+# or run it straight from the source directory
+go run .
+
+# choose a different port or data file
+./deposit-protected-commission-manager -addr 127.0.0.1:8137 -data ~/commissions.json
+
+# run the tests
+go test ./...</pre>
+    <p>Then open <code>http://127.0.0.1:8080/</code>. It binds to the loopback address, so it is not reachable from your network unless you deliberately change <code>-addr</code>.</p>
+    <p>Start under <strong>You &amp; your data</strong>: your name, your currency, whether you are registered for a tax and at what rate, and what a new commission should default to. Then open one from <strong>The book</strong>.</p>
+
+    <h2>What it stores, and what it never touches</h2>
+    <p>One JSON file, at the path given by <code>-data</code>, printed when the tool starts and shown in the interface. It is written with owner-only permissions and written atomically — to a temporary file in the same directory, then renamed into place — so an interrupted write cannot corrupt what you already had. Back it up by copying that one file. It holds your buyers' names and contact details; treat it as a customer list, because that is what it is.</p>
+    <p><strong>No photograph is ever uploaded or stored.</strong> Each milestone holds a <em>reference</em> to where the photograph is kept: a path or a sentence in your own words. The tool never reads it, copies it or sends it anywhere. There is no image vault here and there is not going to be one — a tool that holds the only copy of the photographs a commission rests on is a tool that can lose them.</p>
+    <p><strong>No money moves.</strong> There is no payment gateway, no UPI integration, no GCash integration, no bank connection. The tool records how a payment was made and the reference it carried — a UPI transaction reference, a GCash reference number — and nothing else. It cannot confirm that a deposit arrived and it never claims to: a deposit is on the ledger because somebody typed it in, and the reference is there so a human can match it to a statement. It makes <strong>no outbound network call of any kind</strong>: no account, no telemetry, no analytics, no update check, no third-party script or font.</p>
+    <p>There is also <strong>no import</strong>. The whole book and any one statement export as CSV, but nothing comes back in. A ledger that could be replaced from a spreadsheet would not be append-only — the protection would last exactly as long as it took somebody to open the file and change a figure.</p>
+
+    <h2>Features</h2>
+    <div class="featgrid">
+      <div class="feat">
+        <h3>Structured scope, not a paragraph</h3>
+        <p>Dimensions, material, colour, finish, who supplies what, who carries the risk, what is excluded, how many changes are included and what a further one costs.</p>
+      </div>
+      <div class="feat">
+        <h3>Deposit terms in words</h3>
+        <p>A percentage or a fixed amount, payable before a moment you describe, and one of three cancellation policies printed on the agreement sheet in language a buyer can read.</p>
+      </div>
+      <div class="feat">
+        <h3>Milestone photo approvals</h3>
+        <p>Submit a stage against a photograph, the buyer approves or asks for changes, and the approval earns its share on the ledger in the same operation, with the approver's name and the date on it.</p>
+      </div>
+      <div class="feat">
+        <h3>Corrections, never edits</h3>
+        <p>A mistake is reversed by a new entry carrying a reason. Both stay on the record. An entry can be reversed once and never twice, and an id is never reused — because a statement already handed to a buyer refers to them.</p>
+      </div>
+      <div class="feat">
+        <h3>Over-draws refused, by name</h3>
+        <p>Every refusal names the balance it would have driven impossible and by how much, in your own currency, so it tells you what to do instead of saying "invalid".</p>
+      </div>
+      <div class="feat">
+        <h3>Settlement with its working shown</h3>
+        <p>Cancellation or final release, set out step by step with the reason for each, the exact entries it would add, and nothing written until you apply it.</p>
+      </div>
+      <div class="feat">
+        <h3>A buyer's statement</h3>
+        <p>Every entry with the three balances as they stood after it, each one recomputed rather than accumulated, so a row in the middle cannot be out of step with the one at the bottom. Prints, and exports as CSV.</p>
+      </div>
+      <div class="feat">
+        <h3>One book, many commissions</h3>
+        <p>The front page leads with what needs acting on and totals the deposit held across the whole book — and never adds a peso deposit to a rupee one.</p>
+      </div>
+      <div class="feat">
+        <h3>A damaged file is reported, not repaired</h3>
+        <p>A hand-edited data file that no longer adds up is loaded, left exactly as it is, and reported line by line. Rewriting somebody's ledger to make it balance is what an append-only record exists to prevent.</p>
+      </div>
+    </div>
+
+    <h2>Figures, and where we stopped short</h2>
+    <p><strong>This tool ships no tax rate, no registration threshold and no fee of any kind.</strong> That is deliberate. Whether an Indian craft maker is registered for GST at all depends on their turnover; the rate on a handicraft, a textile or a work of art depends on what the thing is and on a schedule that changes. A Philippine maker may be VAT-registered, liable to percentage tax instead, or neither. None of that can be guessed from the little this tool knows, so the label, the number and the rate are fields you fill in from what your own accountant or revenue office told you.</p>
+
+    <details class="assumptions">
+      <summary>Every figure this tool does ship, and what it is based on</summary>
+      <p><strong>A third of the price as the deposit, and a tenth as the cancellation fee.</strong> This tool's own suggestion, not anybody's rule and not a recommendation for your work. They are starting figures so an empty form is not useless, and both are yours to change — to nothing, if that is what you agreed.</p>
+      <p><strong>Two changes included, and a six-to-ten-week delivery window.</strong> The same: defaults so a new commission is not blank. "Unlimited changes" is how a bespoke commission eats a maker alive, which is why the field exists at all.</p>
+      <p><strong>Rounding half away from zero.</strong> The rule a person checking the sum on paper applies: half a paisa goes up. Applied once, at the last step, and nowhere else.</p>
+      <p><strong>The residue of a percentage split lands on the last share.</strong> The last milestone is settled at delivery, when both sides are looking at the finished object, which is the least contentious place for a paisa to land.</p>
+      <p><strong>No section number we could not check.</strong> The Consumer Protection Act, 2019 and the Consumer Act of the Philippines (RA 7394) are named without section numbers on purpose: the concepts are certainly in them and this tool will not quote a number it has not verified. The Indian receipt-voucher and refund-voucher particulars are prescribed by rule, and the tool points at that without numbering the rule.</p>
+      <p><strong>Nothing about who must register for tax.</strong> No turnover threshold appears anywhere in this repository, in either market.</p>
+      <p><strong>No UPI or GCash integration, now or later.</strong> A reference string and a method, typed in by a person. The tool cannot and does not verify a payment.</p>
+    </details>
+
+    <div class="note">
+      <p><strong>This is a record-keeping aid. It is not legal advice, it is not a contract drafted by anybody qualified to draft one, and it moves no money.</strong> No payment is taken, sent, held or verified here.</p>
+      <p>It knows only what you typed in. A deposit you did not record cannot appear; a figure typed wrongly stays wrong until it is corrected by a new entry. Have your terms checked before you rely on them for anything large, and confirm every tax and invoicing question with your own accountant, your revenue district office, or the current rules.</p>
+    </div>
+
+    <h2>Open MSME</h2>
+    <p>Part of <a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">Open MSME</a>, a collection of free, open-source tools for micro and small businesses in India and the Philippines. Every one of them runs on the owner's own machine, keeps the data there, and makes no outbound network call. MIT licensed.</p>
+
+  </div>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>
